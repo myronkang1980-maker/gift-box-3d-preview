@@ -35,7 +35,7 @@ footer{margin-top:48px;border-top:2px solid var(--line);padding-top:14px;font-si
 @media(min-width:900px){#p2 .cb,#p2 .vw{grid-template-columns:repeat(4,1fr)}#p2 .bd{grid-template-columns:repeat(2,1fr);align-items:start}#p2 .sp{grid-column:1/-1}}
 </style></head><body>
 <main>
-<h1>禮盒盒形設計</h1><small>（v0.5_2026-12-17 claude draft）</small>
+<h1>禮盒盒形設計</h1><small>（v0.6_2026-12-17 claude draft）</small>
 <div class="tabs" role="tablist"><button role="tab" id="t1" aria-controls="p1" aria-selected="true">大禮盒</button><button role="tab" id="t2" aria-controls="p2" aria-selected="false">三種小紙盒</button></div>
 <div id="p1" role="tabpanel" aria-labelledby="t1">
 
@@ -219,7 +219,7 @@ const flip=()=>Math.cos(st.pit*DEG)<0?-1:1;
 if(!gl){$('.live').innerHTML='<p class="hint">這支手機不能顯示可轉動的模型，請直接看下面的圖片。</p>';}else{
 ROOT.querySelectorAll('.cb button').forEach(b=>b.onclick=()=>{st.c=+b.dataset.v;go(0)});ROOT.querySelectorAll('.vw button').forEach(b=>b.onclick=()=>{st.view=b.dataset.v;go(1)});
 ROOT.querySelectorAll('.ar button').forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==='0')return go(1);a==='l'?turn(30*flip(),0):a==='r'?turn(-30*flip(),0):turn(0,a==='u'?-30:30);});
-const pt=new Map();let pd=0,fl=1,rq=0;const later=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;frame(st);draw();});};cv.onpointerdown=e=>{if(!pt.size)fl=flip();cancelAnimationFrame(an);cv.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);pd=0};cv.onpointerup=cv.onpointercancel=e=>{pt.delete(e.pointerId);pd=0};
+const pt=new Map();let pd=0,fl=1,rq=0;const later=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;frame(st);draw();});};cv.onpointerdown=e=>{if(!pt.size)fl=flip();cancelAnimationFrame(an);cv.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);pd=0};for(const n of['touchstart','touchmove'])cv.addEventListener(n,e=>{if(e.cancelable)e.preventDefault();},{passive:false});cv.onpointerup=cv.onpointercancel=e=>{pt.delete(e.pointerId);pd=0};
 cv.onpointermove=e=>{const o=pt.get(e.pointerId);if(!o)return;pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size===1){st.yaw-=(e.clientX-o[0])*.5*fl;st.pit+=(e.clientY-o[1])*.5;}else{const[a,b]=[...pt.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd&&d)st.zm=Math.max(.45,Math.min(1.6,st.zm*pd/d));pd=d;}later();};
 if(SHOT){document.body.className='shot';document.body.append($('.v'));document.body.style.setProperty('--lf','58px');}
 let lw=0,lh=0;new ResizeObserver(()=>{if(!cv.clientWidth)return;const w=cv.clientWidth,h=cv.clientHeight;if(w!==lw||Math.abs(h-lh)>90){lw=w;lh=h;go(0);}else draw();}).observe($('.v'));}
@@ -349,7 +349,7 @@ const flip=()=>Math.cos(st.pit*DEG)<0?-1:1;
 if(!gl){$('.live').innerHTML='<p class="hint">這支手機不能顯示可轉動的模型，請直接看下面的圖片。</p>';}else{
 ROOT.querySelectorAll('.cb button').forEach(b=>b.onclick=()=>{st.c=+b.dataset.v;go(0)});ROOT.querySelectorAll('.vw button').forEach(b=>b.onclick=()=>{st.view=b.dataset.v;go(1)});
 ROOT.querySelectorAll('.ar button').forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==='0')return go(1);a==='l'?turn(30*flip(),0):a==='r'?turn(-30*flip(),0):turn(0,a==='u'?-30:30);});
-const pt=new Map();let pd=0,fl=1,rq=0;const later=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;frame(st);draw();});};cv.onpointerdown=e=>{if(!pt.size)fl=flip();cancelAnimationFrame(an);cv.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);pd=0};cv.onpointerup=cv.onpointercancel=e=>{pt.delete(e.pointerId);pd=0};
+const pt=new Map();let pd=0,fl=1,rq=0;const later=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;frame(st);draw();});};cv.onpointerdown=e=>{if(!pt.size)fl=flip();cancelAnimationFrame(an);cv.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);pd=0};for(const n of['touchstart','touchmove'])cv.addEventListener(n,e=>{if(e.cancelable)e.preventDefault();},{passive:false});cv.onpointerup=cv.onpointercancel=e=>{pt.delete(e.pointerId);pd=0};
 cv.onpointermove=e=>{const o=pt.get(e.pointerId);if(!o)return;pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size===1){st.yaw-=(e.clientX-o[0])*.5*fl;st.pit+=(e.clientY-o[1])*.5;}else{const[a,b]=[...pt.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd&&d)st.zm=Math.max(.45,Math.min(1.6,st.zm*pd/d));pd=d;}later();};
 if(SHOT){document.body.className='shot';document.body.append($('.v'));document.body.style.setProperty('--lf',q0.get('lf')||'58px');}
 let lw=0,lh=0;new ResizeObserver(()=>{if(!cv.clientWidth)return;const w=cv.clientWidth,h=cv.clientHeight;if(w!==lw||Math.abs(h-lh)>90){lw=w;lh=h;go(0);}else draw();}).observe($('.v'));}
