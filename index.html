@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>禮盒盒形設計</title>
-<meta name="claude:search" content="禮盒盒形設計展示頁，可轉動的 3D 禮盒模型。可切換三種套組，看外盒整體、掀開盒蓋、上下層分開與下層。大字、分色標示產品，適合手機觀看。">
+<meta name="claude:search" content="禮盒盒形設計展示頁，可上下左右任意轉動的 3D 禮盒模型，可看背面與盒底。可切換三種套組，看外盒整體、掀開盒蓋、上下層分開、下層、背面與盒底。大字、分色標示產品，適合手機觀看。">
 <style>
 :root{color-scheme:light;--z:#a3211c;--q:#1d5c31;--d:#54288c;--ink:#1b1d1f;--line:#8b9197}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -15,10 +15,10 @@ h1{font-size:34px;line-height:1.25;margin:0}small{font-size:16px;color:#50565c}
 #vw button{text-align:center}.bt button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 button:focus-visible{outline:4px solid #2f7fd1;outline-offset:2px}
 #v{position:relative;height:min(62vh,104vw);margin:10px 0;background:#e6e8ea;overflow:hidden}
-canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+canvas{width:100%;height:100%;display:block;touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab}
 #lb span{position:absolute;transform:translate(-50%,-50%);background:#fffffff0;border-radius:6px;padding:0 .3em;font-size:var(--lf,clamp(20px,5.4vw,30px));line-height:1.3;font-weight:700;white-space:nowrap;pointer-events:none}
 #lb span{border:.08em solid currentColor}#lb .zt{background:#ffe9e7}#lb .qt{background:#e3f5e8}#lb .dt{background:#efe6fb}#lb .vert{writing-mode:vertical-rl;text-orientation:upright;padding:.15em 0;line-height:1.25}
-#vw{grid-template-columns:1fr 1fr}
+#vw{grid-template-columns:1fr 1fr}.tip{margin:14px 0 8px}#ar{grid-template-columns:repeat(4,1fr)}#ar button{text-align:center;font-size:30px;line-height:1}#ar [data-a="0"]{grid-column:1/-1;font-size:22px}
 section{margin-top:52px;border-top:4px solid var(--ink);padding-top:18px}
 h2{font-size:32px;line-height:1.25;margin:0 0 16px}
 .bd{display:grid;gap:28px}
@@ -26,17 +26,18 @@ table{width:100%;border-collapse:collapse;font-size:21px;font-weight:700;align-s
 figure{margin:0}figure img{width:100%;height:auto;display:block}.two{display:grid;gap:10px}
 figcaption{font-size:25px;font-weight:700;line-height:1.4;text-align:center;margin-top:10px}
 footer{margin-top:48px;border-top:2px solid var(--line);padding-top:14px;font-size:19px}footer p{margin:0 0 6px}
-@media(min-width:900px){#cb{grid-template-columns:repeat(3,1fr)}#cb button{text-align:center}#vw{grid-template-columns:repeat(4,1fr)}#v{height:min(64vh,640px)}
+@media(min-width:900px){#cb{grid-template-columns:repeat(3,1fr)}#cb button{text-align:center}#vw{grid-template-columns:repeat(6,1fr)}#ar{grid-template-columns:repeat(4,1fr) 2fr}#ar [data-a="0"]{grid-column:auto}#v{height:min(64vh,640px)}
 .bd{grid-template-columns:repeat(3,1fr);align-items:end}.bd .w{grid-column:span 2}.two{grid-template-columns:1fr 1fr}table{align-self:center}}
 .shot main{display:none}.shot #v{position:fixed;inset:0;height:auto;margin:0}
 </style></head><body>
 <main>
-<h1>禮盒盒形設計</h1><small>（v0.1_2026-12-17 claude draft）</small>
+<h1>禮盒盒形設計</h1><small>（v0.2_2026-12-17 claude draft）</small>
 <div id="live">
-<p class="hint">先選套組，再按下面的按鈕看盒子。手指左右滑動，可以轉動盒子。</p>
+<p class="hint">先選套組。手指在盒子上滑動，上下左右都能轉，盒底和背面也看得到。</p>
 <div class="bt" id="cb"><button data-v="1">1. 基礎免疫套組</button><button data-v="2">2. 後疫情保養</button><button data-v="3">3. 抗癌修復</button></div>
 <div id="v"><canvas id="c" role="img" aria-label="可轉動的禮盒 3D 模型"></canvas><div id="lb"></div></div>
-<div class="bt" id="vw"><button data-v="closed">外盒整體</button><button data-v="open">掀開盒蓋</button><button data-v="split">上下層分開</button><button data-v="top">看下層</button></div>
+<div class="bt" id="vw"><button data-v="closed">外盒整體</button><button data-v="open">掀開盒蓋</button><button data-v="split">上下層分開</button><button data-v="top">看下層</button><button data-v="back">看背面</button><button data-v="bottom">看盒底</button></div>
+<p class="tip">也可以按箭頭轉動：</p><div class="bt" id="ar"><button data-a="l" aria-label="往左轉">←</button><button data-a="r" aria-label="往右轉">→</button><button data-a="u" aria-label="往上翻">↑</button><button data-a="d" aria-label="往下翻">↓</button><button data-a="0">回到原位</button></div>
 </div>
 <section><h2>1. 基礎免疫套組</h2><div class="bd">
 <table><thead><tr><th>產品</th><th>每盒內容</th><th>盒數</th></tr></thead><tbody>
@@ -124,7 +125,7 @@ if(!gl){document.querySelector('#live').innerHTML='<p class="hint">這支手機�
 const sh=(v,f)=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const o=gl.createShader(t);gl.shaderSource(o,'#version 300 es\nprecision highp float;\n'+s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);gl.attachShader(p,o);}gl.bindAttribLocation(p,0,'p');gl.bindAttribLocation(p,1,'n');gl.bindAttribLocation(p,2,'c');gl.linkProgram(p);return p;};
 const PM=sh('in vec3 p,n,c;uniform mat4 M,L;out vec3 N,C;out vec4 S;out vec3 P;void main(){N=n;C=c;P=p;S=L*vec4(p,1.);gl_Position=M*vec4(p,1.);}',
 `in vec3 N,C,P;in vec4 S;uniform highp sampler2DShadow D;uniform vec3 l;uniform float g;out vec4 o;void main(){vec3 n=normalize(N);float d=max(dot(n,l),0.);vec3 s=S.xyz/S.w*.5+.5;float b=.0012+.002*(1.-d),v=0.;for(int i=-2;i<3;i++)for(int j=-2;j<3;j++)v+=texture(D,vec3(s.xy+vec2(i,j)*.0007,s.z-b));v/=25.;
-float a=.56+.10*n.z-.05*n.x;vec3 c=C*(a+.36*d*v);if(g>.5){float f=smoothstep(350.,1300.,length(P.xy-vec2(215.,117.)));c=mix(C*(.80+.20*v),C,f);}o=vec4(c,1.);}`);
+float a=.56+.10*n.z+.34*max(-n.z,0.)-.05*n.x;vec3 c=C*(a+.36*d*v);if(g>.5){float f=smoothstep(350.,1300.,length(P.xy-vec2(215.,117.)));c=mix(C*(.80+.20*v),C,f);}o=vec4(c,1.);}`);
 const PL=sh('in vec3 p;uniform mat4 M;void main(){gl_Position=M*vec4(p,1.);gl_Position.z-=.00012*gl_Position.w;}','uniform vec4 k;out vec4 o;void main(){o=k;}');
 const PS=sh('in vec3 p;uniform mat4 M;void main(){gl_Position=M*vec4(p,1.);}','void main(){}');
 const SZ=2048,dt=gl.createTexture(),fb=gl.createFramebuffer();gl.bindTexture(gl.TEXTURE_2D,dt);gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT32F,SZ,SZ,0,gl.DEPTH_COMPONENT,gl.FLOAT,null);
@@ -145,8 +146,8 @@ function tube(pts,r,c,xf=q=>q){const K=10,ring=pts.map((p,i)=>{const t=nrm(sub(p
 function bind(buf,st_,at){gl.bindBuffer(gl.ARRAY_BUFFER,buf);for(let i=0;i<3;i++)gl.disableVertexAttribArray(i);at.forEach(i=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,st_,i*12);});}
 
 const q0=new URLSearchParams(location.hash.slice(1)),SHOT=q0.get('shot');
-const V={closed:{lid:0,lift:0,low:0,yaw:-32,pit:27},open:{lid:108,lift:0,low:0,yaw:-28,pit:38},lift:{lid:108,lift:170,low:0,yaw:-28,pit:30},split:{lid:108,lift:320,low:140,yaw:-28,pit:30},top:{lid:108,lift:230,low:0,yaw:0,pit:76,hideUp:1}};
-const st={c:+(q0.get('c')||1),view:SHOT||'open',lid:0,lift:0,low:0,yaw:0,pit:30,dist:1500,tg:[215,112,80]};
+const V={closed:{lid:0,lift:0,low:0,yaw:-32,pit:27},open:{lid:108,lift:0,low:0,yaw:-28,pit:38},lift:{lid:108,lift:170,low:0,yaw:-28,pit:30},split:{lid:108,lift:320,low:140,yaw:-28,pit:30},top:{lid:108,lift:230,low:0,yaw:0,pit:76,hideUp:1},back:{lid:0,lift:0,low:0,yaw:150,pit:24},bottom:{lid:0,lift:0,low:0,yaw:-32,pit:-48}};
+const st={c:+(q0.get('c')||1),view:SHOT||'open',lid:0,lift:0,low:0,yaw:0,pit:30,dist:1500,tg:[215,112,80],zm:1};
 let HP=[];
 function strip(pts,a,b,c,xf){const K=16,n=pts.length,R_=pts.map((p,i)=>{const t=nrm(sub(pts[Math.min(i+1,n-1)],pts[Math.max(i-1,0)])),v=nrm(crs(t,[0,0,1])),u=crs(v,t);return Array.from({length:K},(_,k)=>{const g=k/K*2*Math.PI,s=x=>Math.sign(x)*Math.pow(Math.abs(x),.5),ca=s(Math.cos(g))*a,sa=s(Math.sin(g))*b;return p.map((q,m)=>q+ca*u[m]+sa*v[m]);});});
  for(let i=0;i<n-1;i++)for(let k=0;k<K;k++){const j=(k+1)%K;face([R_[i][k],R_[i][j],R_[i+1][j],R_[i+1][k]],c);}HP.push(...pts);}
@@ -163,26 +164,34 @@ function build(s){T=[];E=[];LB=[];HP=[];const L=layout('two',s.c),C=CO;Dp=L.D;co
  nT=T.length/9;const G=[.902,.91,.918],g=4000;for(const q of[[-g,-g],[g,-g],[g,g],[-g,-g],[g,g],[-g,g]])T.push(...q,-BD-.1,0,0,1,...G);
  nE=E.length/3;gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(T),gl.DYNAMIC_DRAW);gl.bindBuffer(gl.ARRAY_BUFFER,eb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(E),gl.DYNAMIC_DRAW);}
 const FV=26*DEG,asp=()=>cv.clientWidth/Math.max(1,cv.clientHeight);
-const cam=(s,as)=>{const ya=s.yaw*DEG,pi=s.pit*DEG,e=[s.tg[0]+s.dist*Math.sin(ya)*Math.cos(pi),s.tg[1]-s.dist*Math.cos(ya)*Math.cos(pi),s.tg[2]+s.dist*Math.sin(pi)],v=look(e,s.tg,[0,0,1]);return[mul(persp(FV,as,60,12000),v),v];};
+const cam=(s,as)=>{const ya=s.yaw*DEG,pi=s.pit*DEG,e=[s.tg[0]+s.dist*Math.sin(ya)*Math.cos(pi),s.tg[1]-s.dist*Math.cos(ya)*Math.cos(pi),s.tg[2]+s.dist*Math.sin(pi)],v=look(e,s.tg,[-Math.sin(ya)*Math.sin(pi),Math.cos(ya)*Math.sin(pi),Math.cos(pi)]);return[mul(persp(FV,as,60,12000),v),v];};
 const prj=(M,p)=>{const v=[0,1,3].map(i=>M[i]*p[0]+M[4+i]*p[1]+M[8+i]*p[2]+M[12+i]);return[v[0]/v[2],v[1]/v[2]];};
-function fit(s){build(s);const P=[...HP];for(let i=0;i<E.length;i+=3)P.push([E[i],E[i+1],E[i+2]]);s.tg=[215,112,100];s.dist=2200;const as=asp(),mg=SHOT?.95:.88;
+function fit(s){build(s);return frame(s);}
+function frame(s){const P=[...HP];for(let i=0;i<E.length;i+=3)P.push([E[i],E[i+1],E[i+2]]);s.tg=[215,112,100];s.dist=2200;const as=asp(),mg=SHOT?.95:.88;
  for(let k=0;k<10;k++){const[M,v]=cam(s,as);let a=9,b=-9,c=9,d=-9;for(const p of P){const q=prj(M,p);a=Math.min(a,q[0]);b=Math.max(b,q[0]);c=Math.min(c,q[1]);d=Math.max(d,q[1]);}
-  const t=Math.tan(FV/2)*s.dist,x=(a+b)/2*t*as,y=(c+d)/2*t;s.tg=s.tg.map((g,i)=>g+x*v[i*4]+y*v[i*4+1]);s.dist*=Math.max((b-a)/2,(d-c)/2)/mg;}return s;}
+  const t=Math.tan(FV/2)*s.dist,x=(a+b)/2*t*as,y=(c+d)/2*t;s.tg=s.tg.map((g,i)=>g+x*v[i*4]+y*v[i*4+1]);s.dist*=Math.max((b-a)/2,(d-c)/2)/mg;}s.dist*=s.zm||1;return s;}
+const eye=s=>{const y=s.yaw*DEG,p=s.pit*DEG;return[s.tg[0]+s.dist*Math.sin(y)*Math.cos(p),s.tg[1]-s.dist*Math.cos(y)*Math.cos(p),s.tg[2]+s.dist*Math.sin(p)];};
+// 名稱只在看得到那一面時顯示：相機要高於該面，且沒有被外盒紙板擋住
+function seen(p){const e=eye(st);if(e[2]<p[2]+20)return false;const d=sub(e,p),B=CO.board;for(let i=0;i<nT*9;i+=27){if(T[i+6]!==B[0]||T[i+8]!==B[2])continue;const a=[T[i],T[i+1],T[i+2]],u=[T[i+9]-a[0],T[i+10]-a[1],T[i+11]-a[2]],w=[T[i+18]-a[0],T[i+19]-a[1],T[i+20]-a[2]],h=crs(d,w),k=dot(u,h);if(Math.abs(k)<1e-6)continue;const s=sub(p,a),m=dot(s,h)/k;if(m<0||m>1)continue;const q=crs(s,u),n=dot(d,q)/k;if(n<0||m+n>1)continue;const g=dot(w,q)/k;if(g>.002&&g<1)return false;}return true;}
 function draw(){const r=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;if(cv.width!==(w*r|0)||cv.height!==(h*r|0)){cv.width=w*r|0;cv.height=h*r|0;}
  const l=nrm([-.45,-.55,1.15]),sc=[W/2,Dp/2,120],LM=mul(ortho(640,100,2600),look(sc.map((v,i)=>v+l[i]*1300),sc,[0,1,0]));
  gl.enable(gl.DEPTH_TEST);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,SZ,SZ);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(PS);gl.uniformMatrix4fv(gl.getUniformLocation(PS,'M'),false,LM);bind(vb,36,[0]);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.5,2);gl.drawArrays(gl.TRIANGLES,0,nT);gl.disable(gl.POLYGON_OFFSET_FILL);
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);gl.clearColor(.902,.91,.918,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const[M]=cam(st,w/h);
- gl.useProgram(PM);const U=n=>gl.getUniformLocation(PM,n);gl.uniformMatrix4fv(U('M'),false,M);gl.uniformMatrix4fv(U('L'),false,LM);gl.uniform3fv(U('l'),l);gl.uniform1i(U('D'),0);bind(vb,36,[0,1,2]);gl.uniform1f(U('g'),0);gl.drawArrays(gl.TRIANGLES,0,nT);gl.uniform1f(U('g'),1);gl.drawArrays(gl.TRIANGLES,nT,6);
+ gl.useProgram(PM);const U=n=>gl.getUniformLocation(PM,n);gl.uniformMatrix4fv(U('M'),false,M);gl.uniformMatrix4fv(U('L'),false,LM);gl.uniform3fv(U('l'),l);gl.uniform1i(U('D'),0);bind(vb,36,[0,1,2]);gl.uniform1f(U('g'),0);gl.drawArrays(gl.TRIANGLES,0,nT);if(eye(st)[2]>-BD){gl.uniform1f(U('g'),1);gl.drawArrays(gl.TRIANGLES,nT,6);}
  gl.useProgram(PL);gl.uniformMatrix4fv(gl.getUniformLocation(PL,'M'),false,M);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.uniform4f(gl.getUniformLocation(PL,'k'),.2,.22,.25,.55);bind(eb,12,[0]);gl.drawArrays(gl.LINES,0,nE);gl.disable(gl.BLEND);
- $('#lb').innerHTML=LB.map(([t,p,k,v])=>{const q=prj(M,p);return`<span class="${({z:'zt',q:'qt',d:'dt'})[k]||''}${v?' vert':''}" style="left:${(q[0]+1)/2*w}px;top:${(1-q[1])/2*h}px">${t}</span>`}).join('');}
-let an=0;function go(anim){const to=fit({c:st.c,...V[st.view]}),fr={...st,tg:[...st.tg]};cancelAnimationFrame(an);
+ $('#lb').innerHTML=LB.filter(x=>seen(x[1])).map(([t,p,k,v])=>{const q=prj(M,p);return`<span class="${({z:'zt',q:'qt',d:'dt'})[k]||''}${v?' vert':''}" style="left:${(q[0]+1)/2*w}px;top:${(1-q[1])/2*h}px">${t}</span>`}).join('');}
+let an=0;const near=(a,b)=>b+((a-b+180)%360+360)%360-180;
+function go(anim){st.yaw=near(st.yaw,V[st.view].yaw);st.pit=near(st.pit,V[st.view].pit);st.zm=1;const to=fit({c:st.c,...V[st.view]}),fr={...st,tg:[...st.tg]};cancelAnimationFrame(an);
  document.querySelectorAll('#cb button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===st.c));document.querySelectorAll('#vw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.view));
  const set=k=>{const e=k*k*(3-2*k);for(const n of['lid','lift','low','yaw','pit','dist'])st[n]=fr[n]+(to[n]-fr[n])*e;st.tg=fr.tg.map((v,i)=>v+(to.tg[i]-v)*e);st.hideUp=k===1?to.hideUp:(to.hideUp&&fr.hideUp);build(st);draw();};
  if(!anim||matchMedia('(prefers-reduced-motion: reduce)').matches)return set(1);let t0;const f=t=>{t0??=t;const k=Math.min(1,(t-t0)/700);set(k);if(k<1)an=requestAnimationFrame(f);};an=requestAnimationFrame(f);}
+function turn(dy,dp){cancelAnimationFrame(an);const y=st.yaw,p=st.pit;let t0;const set=k=>{const e=k*(2-k);st.yaw=y+dy*e;st.pit=p+dp*e;frame(st);draw();};if(matchMedia('(prefers-reduced-motion: reduce)').matches)return set(1);const f=t=>{t0??=t;const k=Math.min(1,(t-t0)/350);set(k);if(k<1)an=requestAnimationFrame(f);};an=requestAnimationFrame(f);}
+const flip=()=>Math.cos(st.pit*DEG)<0?-1:1;
 if(!gl){$('#live').innerHTML='<p class="hint">這支手機不能顯示可轉動的模型，請直接看下面的圖片。</p>';}else{
 document.querySelectorAll('#cb button').forEach(b=>b.onclick=()=>{st.c=+b.dataset.v;go(0)});document.querySelectorAll('#vw button').forEach(b=>b.onclick=()=>{st.view=b.dataset.v;go(1)});
-const pt=new Map();let pd=0;cv.onpointerdown=e=>{cancelAnimationFrame(an);cv.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);pd=0};cv.onpointerup=cv.onpointercancel=e=>{pt.delete(e.pointerId);pd=0};
-cv.onpointermove=e=>{const o=pt.get(e.pointerId);if(!o)return;pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size===1){st.yaw-=(e.clientX-o[0])*.4;if(e.pointerType==='mouse')st.pit=Math.max(4,Math.min(88,st.pit+(e.clientY-o[1])*.3));}else{const[a,b]=[...pt.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd&&d)st.dist=Math.max(500,Math.min(6000,st.dist*pd/d));pd=d;}draw();};
+document.querySelectorAll('#ar button').forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==='0')return go(1);a==='l'?turn(30*flip(),0):a==='r'?turn(-30*flip(),0):turn(0,a==='u'?-30:30);});
+const pt=new Map();let pd=0,fl=1,rq=0;const later=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;frame(st);draw();});};cv.onpointerdown=e=>{if(!pt.size)fl=flip();cancelAnimationFrame(an);cv.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);pd=0};cv.onpointerup=cv.onpointercancel=e=>{pt.delete(e.pointerId);pd=0};
+cv.onpointermove=e=>{const o=pt.get(e.pointerId);if(!o)return;pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size===1){st.yaw-=(e.clientX-o[0])*.5*fl;st.pit+=(e.clientY-o[1])*.5;}else{const[a,b]=[...pt.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd&&d)st.zm=Math.max(.45,Math.min(1.6,st.zm*pd/d));pd=d;}later();};
 if(SHOT){document.body.className='shot';document.body.append($('#v'));document.body.style.setProperty('--lf','58px');}
 let lw=0,lh=0;new ResizeObserver(()=>{const w=cv.clientWidth,h=cv.clientHeight;if(w!==lw||Math.abs(h-lh)>90){lw=w;lh=h;go(0);}else draw();}).observe($('#v'));}
 </script></body></html>
